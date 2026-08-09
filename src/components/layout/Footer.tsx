@@ -18,7 +18,7 @@ export function Footer() {
   // Tagline reveal
   const { ref: tagRef, isVisible: tagVisible } = useScrollReveal<HTMLDivElement>(0.2, "0px");
   // Links stagger
-  const { ref: linksRef, visibleCount } = useStaggerReveal<HTMLDivElement>(footerLinks.length, 60, 0.1);
+  const { ref: linksRef, visibleCount } = useStaggerReveal<HTMLUListElement>(footerLinks.length, 60, 0.1);
 
   return (
     <footer className="overflow-hidden bg-ink text-cream" role="contentinfo">
