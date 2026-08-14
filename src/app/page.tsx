@@ -4,7 +4,7 @@ import { About } from "@/components/sections/About";
 import { SipChillRepeat } from "@/components/sections/SipChillRepeat";
 import { MoodSection } from "@/components/sections/MoodSection";
 import { Gallery } from "@/components/sections/Gallery";
-import { Instagram } from "@/components/sections/Instagram";
+import { SocialGallery } from "@/components/sections/SocialGallery";
 import { FindUs } from "@/components/sections/FindUs";
 import { Footer } from "@/components/layout/Footer";
 
@@ -17,7 +17,7 @@ export default function Home() {
       <SipChillRepeat />
       <MoodSection />
       <Gallery />
-      <Instagram />
+      <SocialGallery />
       <FindUs />
       <Footer />
     </>

@@ -35,6 +35,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     siteName: siteConfig.name,
+    images: [
+      {
+        url: "https://res.cloudinary.com/dsqxboxoc/image/upload/v1786688501/officialtappino_14050523_114952927_q7nlwe.jpg",
+        width: 1080,
+        height: 1080,
+        alt: "Tappino Official Logo",
+      },
+    ],
   },
 };
 

@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useScrollReveal, useStaggerReveal } from "@/lib/scroll";
 import { siteConfig } from "@/lib/config";
+import { TAPPINO_LOGO_OPT } from "@/data/socialMedia";
 
 const footerLinks = [
   { href: "#home",    label: "Home" },
@@ -74,6 +76,20 @@ export function Footer() {
 
           {/* Brand statement */}
           <div className="lg:col-span-2">
+            {/* Logo + brand statement */}
+            <div className="flex items-center gap-4 mb-5">
+              <Image
+                src={TAPPINO_LOGO_OPT}
+                alt="Tappino logo"
+                width={52}
+                height={52}
+                className="rounded-full object-contain ring-1 ring-cream/10 shrink-0"
+                style={{ background: "rgba(245,240,232,0.04)" }}
+              />
+              <span className="font-display text-xl text-cream tracking-[0.08em] uppercase">
+                Tappino
+              </span>
+            </div>
             <p className="max-w-sm font-sans text-sm leading-relaxed text-beige/55">
               Premium coffee culture for the chill generation. Slow sips, bold flavors, zero pretension.
             </p>

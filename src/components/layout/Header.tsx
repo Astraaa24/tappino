@@ -2,9 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { cn } from "@/lib/cn";
 import { useCart } from "@/context/CartContext";
 import { MobileNav } from "./MobileNav";
+import { TAPPINO_LOGO_OPT } from "@/data/socialMedia";
 
 const navLinks = [
   { href: "#home",    label: "Home" },
@@ -62,16 +64,28 @@ export function Header() {
             scrolled ? "py-3" : "py-5",
           )}
         >
-          {/* Logo — shrinks on scroll */}
+          {/* Logo — real Cloudinary image, shrinks on scroll */}
           <Link
             href="#home"
-            className={cn(
-              "font-display tracking-[0.15em] text-cream uppercase transition-all duration-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream",
-              scrolled ? "text-xl" : "text-2xl",
-            )}
+            className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream shrink-0"
             aria-label="Tappino home"
           >
-            Tappino
+            <Image
+              src={TAPPINO_LOGO_OPT}
+              alt="Tappino logo"
+              width={scrolled ? 44 : 54}
+              height={scrolled ? 44 : 54}
+              className={cn(
+                "rounded-full object-contain transition-all duration-500",
+                "ring-1 ring-cream/10",
+                // On dark bg the logo light bg blends gently
+                "mix-blend-normal",
+              )}
+              priority
+              style={{
+                background: "rgba(245,240,232,0.06)",
+              }}
+            />
           </Link>
 
           {/* Desktop nav */}

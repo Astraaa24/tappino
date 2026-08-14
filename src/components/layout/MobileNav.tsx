@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { cn } from "@/lib/cn";
 import { useCart } from "@/context/CartContext";
+import { TAPPINO_LOGO_OPT } from "@/data/socialMedia";
 
 interface MobileNavProps {
   open: boolean;
@@ -44,6 +46,7 @@ export function MobileNav({ open, onClose, links }: MobileNavProps) {
         role="dialog"
         aria-modal="true"
       >
+        {/* Close button */}
         <button
           type="button"
           onClick={onClose}
@@ -55,6 +58,21 @@ export function MobileNav({ open, onClose, links }: MobileNavProps) {
             <span className="absolute top-1/2 left-0 block h-px w-5 -translate-y-1/2 -rotate-45 bg-cream" />
           </span>
         </button>
+
+        {/* Logo in mobile nav */}
+        <div className="mb-8 flex items-center gap-3">
+          <Image
+            src={TAPPINO_LOGO_OPT}
+            alt="Tappino logo"
+            width={48}
+            height={48}
+            className="rounded-full object-contain ring-1 ring-cream/15"
+            style={{ background: "rgba(245,240,232,0.05)" }}
+          />
+          <span className="font-display text-xl text-cream tracking-[0.1em] uppercase">
+            Tappino
+          </span>
+        </div>
 
         <ul className="flex flex-col gap-6">
           {links.map((link) => (

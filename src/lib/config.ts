@@ -2,8 +2,8 @@ export const siteConfig = {
   name: "Tappino",
   tagline: "SIP. CHILL. REPEAT.",
   whatsappNumber: "917558556680", // From Tappino menu image
-  instagramHandle: "@tappino.coffee",
-  instagramUrl: "https://instagram.com/tappino.coffee",
+  instagramHandle: "@officialtappino",
+  instagramUrl: "https://www.instagram.com/officialtappino/",
   address: {
     line1: "Vijay Nagar, near IT Park",
     city: "Nagpur",

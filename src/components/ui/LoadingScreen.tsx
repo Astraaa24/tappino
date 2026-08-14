@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CoffeeSteam } from "./CoffeeSteam";
+import Image from "next/image";
+import { TAPPINO_LOGO_OPT } from "@/data/socialMedia";
 
 export function LoadingScreen() {
   const [hidden, setHidden] = useState(false);
@@ -19,18 +20,31 @@ export function LoadingScreen() {
       className="loader-screen fixed inset-0 z-[200] flex flex-col items-center justify-center bg-ink"
       aria-hidden="true"
     >
-      {/* Steam above the wordmark */}
-      <div className="relative mb-6 flex justify-center">
-        <CoffeeSteam count={3} className="absolute -top-14 left-1/2 -translate-x-1/2" />
+      {/* Official Tappino logo — blurs in then sharpens */}
+      <div
+        className="loader-logo relative flex items-center justify-center"
+        style={{
+          width: "clamp(120px, 28vw, 200px)",
+          height: "clamp(120px, 28vw, 200px)",
+        }}
+      >
+        <Image
+          src={TAPPINO_LOGO_OPT}
+          alt="Tappino logo"
+          fill
+          priority
+          className="object-contain"
+          sizes="(max-width: 640px) 140px, 200px"
+          style={{
+            // Slight warm multiply to work on dark bg; logo is on light bg
+            borderRadius: "50%",
+            background: "rgba(245,240,232,0.04)",
+          }}
+        />
       </div>
 
-      {/* TAPPINO — clips in from left */}
-      <p className="loader-wordmark font-display text-[clamp(3rem,14vw,7rem)] tracking-[0.18em] text-cream uppercase">
-        Tappino
-      </p>
-
-      {/* Tagline — fades in after wordmark */}
-      <p className="loader-tagline mt-4 font-sans text-[10px] tracking-[0.4em] text-beige/60 uppercase">
+      {/* Tagline — fades in after logo */}
+      <p className="loader-tagline mt-6 font-sans text-[10px] tracking-[0.4em] text-beige/60 uppercase">
         Sip. Chill. Repeat.
       </p>
 
